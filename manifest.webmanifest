@@ -1,1 +1,16 @@
-
+{
+  "name": "ZURIX IA 12.0.0",
+  "short_name": "ZURIX IA",
+  "description": "Asistente inteligente avanzado ZURIX IA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060914",
+  "theme_color": "#060914",
+  "lang": "es",
+  "categories": [
+    "productivity",
+    "utilities"
+  ]
+}
