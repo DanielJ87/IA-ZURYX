@@ -1,16 +1,13 @@
 {
-  "name": "ZURIX IA 12.0.0",
-  "short_name": "ZURIX IA",
-  "description": "Asistente inteligente avanzado ZURIX IA",
-  "start_url": "./index.html",
-  "scope": "./",
+  "id": "genesis-ia-15",
+  "name": "GENESIS IA 15.2.0",
+  "short_name": "GENESIS",
+  "description": "Asistente personal multi-IA GENESIS IA 15.0.0",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#060914",
-  "theme_color": "#060914",
-  "lang": "es",
-  "categories": [
-    "productivity",
-    "utilities"
-  ]
+  "orientation": "portrait",
+  "background_color": "#0d1020",
+  "theme_color": "#111426"
 }
