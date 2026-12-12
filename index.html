@@ -1,1 +1,395 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=./www/index.html"><title>ZURIX IA</title><a href="./www/index.html">Abrir ZURIX IA</a></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>GENESIS IA 15.2.0</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:white;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 15%,#21145a,transparent 45%),linear-gradient(160deg,#080817,#090d24 55%,#100823)}
+header{text-align:center;padding:22px 12px 8px}
+h1{margin:0;font-size:30px;letter-spacing:5px;color:#c7b8ff;text-shadow:0 0 15px #805bff,0 0 30px #3d8dff}
+.subtitle{color:#9ba8d7;font-size:12px;letter-spacing:3px;margin-top:8px}
+.core{width:115px;height:115px;margin:20px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle,#b9a6ff,#704bff 20%,#152d88 48%,#080817 72%);box-shadow:0 0 25px #7855ff,0 0 65px #315bff,inset 0 0 25px white;animation:pulse 3s infinite alternate}
+.core:before,.core:after{content:"";position:absolute;inset:-10px;border:2px solid #7b8dff;border-radius:50%;animation:rotate 8s linear infinite}
+.core:after{inset:-18px;border-color:#a77aff;border-style:dashed;animation:rotate 14s linear infinite reverse}
+.core span{font-size:32px;font-weight:bold}
+@keyframes pulse{to{transform:scale(1.05);filter:brightness(1.3)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+main{max-width:760px;margin:auto;padding:12px 15px 25px}
+.panel{border:1px solid #51438c;background:rgba(14,17,43,.94);border-radius:18px;padding:14px;box-shadow:0 0 25px #28205c55}
+.connection{text-align:center;color:#73e9c2;font-size:12px;margin:0 0 14px}
+select,textarea,input{width:100%;background:#10152f;border:1px solid #514c91;color:white;border-radius:12px;padding:13px;font-size:14px;outline:none}
+select,input{margin-bottom:10px}
+#messages{height:34vh;min-height:220px;overflow-y:auto;padding:8px 3px}
+.msg{padding:13px;margin:10px 0;border-radius:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.user{background:linear-gradient(120deg,#4932a1,#244c91);margin-left:12%;border:1px solid #8b79ff}
+.bot{background:#171d3d;margin-right:8%;border:1px solid #3d5795}
+textarea{min-height:75px;resize:vertical}
+button{width:100%;border:0;border-radius:12px;padding:14px;margin-top:9px;color:white;font-size:14px;font-weight:bold;background:linear-gradient(100deg,#7047ed,#287de8);cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#252c50;border:1px solid #514c91}
+.danger{background:#51243c;border:1px solid #a34c75}
+.section-title{font-size:13px;letter-spacing:2px;color:#c7b8ff;margin:20px 0 9px}
+.help{font-size:12px;color:#aab3d6;line-height:1.5}
+#status{text-align:center;min-height:24px;padding:10px 0 0;color:#b9a8ff;font-size:12px}
+footer{text-align:center;color:#66739e;font-size:10px;letter-spacing:2px;padding:18px}
+.memory-status{color:#73e9c2;font-size:11px;text-align:center;margin-top:8px}
+.authbox,.memory-card{background:#111936;border:1px solid #394b83;border-radius:12px;padding:12px;margin:10px 0}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-actions button{margin-top:0}
+@media(max-width:420px){.auth-actions{grid-template-columns:1fr 1fr}.core{width:100px;height:100px}}
+.small-btn{padding:9px;font-size:12px;margin-top:7px}
+.hidden{display:none!important}
+.memory-card p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+.memory-card small{color:#9ba8d7}
+
+/* GENESIS IA 15.1.0 — presentación responsive */
+:root{color-scheme:dark}body{background:#0b0d12;color:#ececf1;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{padding:18px 12px 4px}h1{font-size:clamp(23px,5vw,30px);letter-spacing:3px;color:#f4f1ff;text-shadow:none}
+.subtitle{letter-spacing:1.5px;color:#a6a6b5}.core{width:64px;height:64px;margin:12px auto;background:radial-gradient(circle,#d8d0ff,#8065e8 35%,#27233f 72%);box-shadow:0 0 22px #7658d855;animation:none}.core:before{inset:-5px;border-color:#7969a9}.core:after{inset:-9px;border-color:#514875}
+main{max-width:980px;padding:12px 14px 28px}.panel{background:#15171d;border:1px solid #2b2e38;border-radius:20px;box-shadow:0 12px 40px #0005;padding:clamp(12px,2.5vw,22px)}
+.connection{color:#a7e8ce}.section-title{color:#d2c8ff;letter-spacing:1px;font-weight:700}.authbox,.memory-card{background:#1b1e26;border:1px solid #343744;border-radius:14px}
+select,textarea,input{background:#20232b;border:1px solid #3b3e49;color:#f5f5f7;border-radius:14px;padding:14px;font:inherit}textarea{min-height:92px}select:focus,textarea:focus,input:focus{border-color:#9b83ff;box-shadow:0 0 0 2px #8b70ff22}
+button{background:#7657e8;border-radius:13px;padding:13px 15px;transition:filter .15s,transform .15s}button:hover{filter:brightness(1.12)}button:active{transform:scale(.99)}button.secondary{background:#292d38;border:1px solid #424654}button.danger{background:#562b39;border:1px solid #8a485d}
+#messages{height:min(48vh,520px);min-height:260px;padding:10px 2px}.msg{font-size:15px;line-height:1.65;border-radius:16px;padding:14px 16px}.user{background:#343044;border:1px solid #50456f;margin-left:8%}.bot{background:#20232b;border:1px solid #343844;margin-right:5%}
+#status{color:#bdb2f6}.help{color:#aeb1bd;font-size:13px}footer{color:#858897;letter-spacing:1px}
+@media(min-width:850px){#messages{height:52vh}.panel{padding:24px 28px}}
+@media(max-width:520px){header{padding-top:14px}.core{width:54px;height:54px}main{padding:8px}.panel{border-radius:16px}.user{margin-left:3%}.bot{margin-right:2%}.msg{font-size:14px}}
+.media-result{margin-top:10px;padding:10px;border:1px solid #343844;border-radius:12px;background:#11141b;overflow-wrap:anywhere;font-size:13px;color:#c9c7d8}
+.media-result img,.media-result video{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:10px;margin-top:8px;background:#08090d}
+.media-result a{color:#b9a8ff;word-break:break-all}
+
+</style>
+</head>
+<body>
+<header>
+<h1>GENESIS IA</h1>
+<div class="subtitle">ASISTENTE PERSONAL · VERSION 15.2.0</div>
+</header>
+<div class="core"><span>G</span></div>
+<main><div class="panel">
+<p class="connection" id="health">● CONECTANDO CON GENESIS IA...</p>
+
+<div class="section-title">🔐 CUENTA PERSONAL</div>
+<div class="authbox" id="authPanel">
+<p class="help">Creá una cuenta o ingresá para que tus recuerdos personales queden guardados en Supabase y estén disponibles desde tus dispositivos.</p>
+<input id="email" type="email" autocomplete="email" placeholder="Tu correo electrónico">
+<input id="password" type="password" autocomplete="current-password" placeholder="Contraseña (mínimo 6 caracteres)">
+<div class="auth-actions">
+<button type="button" id="signUp">CREAR CUENTA</button>
+<button type="button" id="signIn" class="secondary">INICIAR SESIÓN</button>
+</div>
+<p class="help" id="authStatus">Todavía no iniciaste sesión.</p>
+</div>
+<div class="authbox hidden" id="userPanel">
+<p id="userLabel" class="help"></p>
+<button type="button" id="signOut" class="secondary">CERRAR SESIÓN</button>
+</div>
+
+<select id="provider">
+<option value="auto">AUTOMÁTICO · PROVEEDORES DISPONIBLES</option>
+</select>
+<div id="messages"></div>
+<form id="form">
+<textarea id="input" placeholder="Escribí tu mensaje para GENESIS IA..." required></textarea>
+<div class="auth-actions"><button id="micButton" type="button" class="secondary">🎙️ HABLAR</button><button id="stopVoice" type="button" class="secondary">🔇 DETENER VOZ</button></div>
+<button id="send" type="submit">✧ ENVIAR MENSAJE</button>
+</form>
+<div id="status">Sistema preparado.</div>
+<div class="authbox" id="creativeStatus" aria-live="polite">
+ <strong>✨ CENTRO CREATIVO</strong>
+ <p class="help">Creá imágenes y videos desde una descripción. Requiere configurar Runway en Render y disponer de créditos en ese servicio. Las claves nunca se guardan en la aplicación.</p>
+ <p class="help" id="mediaConfigStatus">Comprobando conexión del servicio creativo...</p>
+ <div class="section-title">🎨 CREAR IMÁGENES</div>
+ <textarea id="imagePrompt" placeholder="Describí la imagen que querés crear..." maxlength="1000"></textarea>
+ <div class="auth-actions"><select id="imageRatio"><option value="1:1">Cuadrada</option><option value="16:9">Horizontal 16:9</option><option value="9:16">Vertical 9:16</option></select><button type="button" id="generateImage">✨ GENERAR IMAGEN</button></div>
+ <div id="imageResult" class="media-result" aria-live="polite"></div>
+ <div class="section-title">🎬 CREAR VIDEOS</div>
+ <textarea id="videoPrompt" placeholder="Describí la escena, movimiento y ambiente del video..." maxlength="1000"></textarea>
+ <div class="auth-actions"><select id="videoRatio"><option value="16:9">Horizontal 16:9</option><option value="9:16">Vertical 9:16</option></select><select id="videoDuration"><option value="5">5 segundos</option><option value="8">8 segundos</option><option value="10">10 segundos</option></select></div>
+ <button type="button" id="generateVideo">🎬 GENERAR VIDEO</button>
+ <div id="videoResult" class="media-result" aria-live="polite"></div>
+ <p class="help">La generación es un servicio externo y puede tener costo por uso. Se inicia solo cuando tocás Generar. Límite preventivo: 8 solicitudes por hora y por conexión.</p>
+ <p class="help">Los planes Básico y Plus Avanzado están previstos para una etapa posterior. Todavía no hay cobros ni suscripciones activas.</p>
+</div>
+
+<div class="section-title">📁 ARCHIVOS, DOCUMENTOS Y ENLACES</div>
+<div class="authbox" id="documentsModule">
+ <p class="help">Leé PDF, Word, TXT, Markdown, CSV, JSON y código. También podés leer páginas web públicas, editar el texto y descargar una copia. Los archivos se procesan temporalmente y no se guardan en el servidor.</p>
+ <label class="help" for="documentFile">Seleccionar archivo (máximo 10 MB)</label>
+ <input id="documentFile" type="file" accept=".pdf,.docx,.txt,.md,.csv,.json,.html,.htm,.xml,.js,.mjs,.cjs,.css,.py,.java,.ts,.tsx,.jsx,.yml,.yaml,.log">
+ <button type="button" id="readDocument">📖 LEER ARCHIVO</button>
+ <div class="section-title">🌐 LEER UN ENLACE PÚBLICO</div>
+ <input id="documentUrl" type="url" placeholder="https://ejemplo.com/articulo">
+ <button type="button" id="readDocumentLink" class="secondary">🌐 LEER ENLACE</button>
+ <div class="section-title">✍️ CONTENIDO DEL DOCUMENTO</div>
+ <textarea id="documentContent" rows="10" placeholder="El contenido leído aparecerá aquí. También podés escribir o pegar un documento nuevo..."></textarea>
+ <input id="documentInstruction" type="text" maxlength="2000" placeholder="Ej.: corregí ortografía, resumí o mejorá el texto manteniendo los datos">
+ <button type="button" id="editDocument">✨ MODIFICAR CON IA</button>
+ <button type="button" id="downloadDocument" class="secondary">⬇️ DESCARGAR COPIA TXT</button>
+ <p class="help" id="documentStatus" aria-live="polite">Esperando un archivo, enlace o texto.</p>
+ <p class="help">Límites de seguridad: solo páginas HTTP/HTTPS públicas; no se accede a sitios privados, cuentas con sesión ni contenido detrás de un muro de pago. Los PDF escaneados requieren OCR. Los archivos originales no se sobrescriben.</p>
+</div>
+
+<div class="section-title">🧠 MEMORIA PERSONAL EN LA NUBE</div>
+<p class="help">Iniciá sesión para guardar recuerdos en tu cuenta. Cada cuenta tiene su propia memoria privada. Los recuerdos se guardan cuando vos tocás el botón.</p>
+<textarea id="memoryInput" placeholder="Escribí un recuerdo para guardar. Ejemplo: Mi proyecto se llama GENESIS IA y quiero desarrollarlo para Android."></textarea>
+<button type="button" id="saveMemory">💾 GUARDAR ESTE RECUERDO</button>
+<button type="button" id="saveConversationMemory" class="secondary">🧠 GUARDAR CHAT RECIENTE EN MI MEMORIA</button>
+<div class="memory-status" id="memoryStatus">INICIÁ SESIÓN PARA USAR LA MEMORIA EN LA NUBE</div>
+<div id="memoryList"></div>
+
+<div class="section-title">📚 HISTORIAL DE CONVERSACIONES</div>
+<p class="help" id="historyInfo">El historial se guarda en este dispositivo y separado por cuenta.</p>
+<button type="button" class="secondary" id="saveChat">GUARDAR CONVERSACIÓN AHORA</button>
+<button type="button" class="secondary" id="exportChat">EXPORTAR CONVERSACIÓN</button>
+<button type="button" class="danger" id="clearHistory">BORRAR HISTORIAL DE ESTA CUENTA</button>
+</div></main>
+<footer>GENESIS IA · DOCUMENTOS Y ENLACES · VERSION 15.2.0</footer>
+
+<script>
+"use strict";
+
+// GENESIS IA 15.1.0 - CONFIGURACIÓN DEL PROYECTO SUPABASE.
+// La clave anon/publishable es pública; la seguridad real la aplican las políticas RLS.
+const SUPABASE_URL = "https://rhqwdhcqaojwxvandbgw.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJocXdkaGNxYW9qd3h2YW5kYmd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Mjg5ODQsImV4cCI6MjExMjMwNDk4NH0.--k-4beScjfTc1HLH7ElxsLm0dU9i4iDBYCwUsTPH8g";
+const API_BASE = "https://chat-g-nesis-ia-5.onrender.com";
+const HISTORY_PREFIX = "genesis_history_v151_"; // Se conserva la clave para no perder el historial previo.
+const LEGACY_HISTORY_PREFIX = "genesis_history_v43_";
+
+const $ = id => document.getElementById(id);
+const box = $("messages"), statusBox = $("status"), input = $("input");
+const btn = $("send"), health = $("health"), provider = $("provider");
+const memoryInput = $("memoryInput");
+let messages = [];
+let currentUser = null;
+let memoryItems = [];
+let supabaseClient = null;
+let recognition = null;
+let speaking = false;
+
+function setAuthStatus(message){ $("authStatus").textContent = message; }
+function historyKey(){ return HISTORY_PREFIX + (currentUser ? currentUser.id : "guest"); }
+function readStorage(key,fallback){ try { const v=localStorage.getItem(key); return v===null?fallback:v; } catch(e){ return fallback; } }
+function writeStorage(key,value){ try { localStorage.setItem(key,value); return true; } catch(e){ statusBox.textContent="No se pudo guardar en este dispositivo."; return false; } }
+
+function addMessage(role,content){
+ const div=document.createElement("div");
+ div.className="msg "+(role==="user"?"user":"bot");
+ div.textContent=content;
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+function updateHistoryInfo(){ $("historyInfo").textContent=messages.length+" mensajes guardados en este dispositivo para esta cuenta."; }
+function saveHistory(){ return writeStorage(historyKey(),JSON.stringify(messages.slice(-100))); }
+function loadHistory(){
+ try{
+  let raw=readStorage(historyKey(),null);
+  if(raw===null){
+   const legacyKey=LEGACY_HISTORY_PREFIX+(currentUser?currentUser.id:"guest");
+   raw=readStorage(legacyKey,"[]");
+   if(raw!=="[]")writeStorage(historyKey(),raw);
+  }
+  const saved=JSON.parse(raw===null?"[]":raw);
+  messages=Array.isArray(saved)?saved.filter(x=>x&&["user","assistant"].includes(x.role)&&typeof x.content==="string").slice(-100):[];
+ }catch(e){messages=[];}
+ box.innerHTML="";
+ if(messages.length) messages.slice(-40).forEach(x=>addMessage(x.role,x.content));
+ else addMessage("assistant","Saludos. Soy GENESIS IA, tu asistente inteligente. Mi sistema está preparado para ayudarte. ¿Qué deseas hacer hoy?");
+ updateHistoryInfo();
+}
+
+function showAccount(user){
+ currentUser=user||null;
+ $("authPanel").classList.toggle("hidden",!!user);
+ $("userPanel").classList.toggle("hidden",!user);
+ if(user){
+  $("userLabel").textContent="Sesión iniciada: "+user.email;
+  setAuthStatus("Cuenta conectada.");
+ }else{
+  $("userLabel").textContent="";
+  setAuthStatus("Todavía no iniciaste sesión.");
+ }
+ loadHistory();
+ renderMemory();
+}
+
+async function refreshSession(){
+ const {data,error}=await withTimeout(supabaseClient.auth.getSession(),12000,"Supabase tardó demasiado en recuperar tu sesión.");
+ if(error) throw error;
+ showAccount(data.session?data.session.user:null);
+}
+
+async function signUp(){
+ if(!supabaseClient){setAuthStatus("La conexión de cuentas todavía no está disponible.");return;}
+ const email=$("email").value.trim(), password=$("password").value;
+ if(!email||password.length<6){setAuthStatus("Ingresá un correo válido y una contraseña de al menos 6 caracteres.");return;}
+ setAuthStatus("Creando cuenta...");
+ const {data,error}=await supabaseClient.auth.signUp({email,password});
+ if(error){setAuthStatus("No se pudo crear la cuenta: "+error.message);return;}
+ if(data.session){showAccount(data.user);setAuthStatus("Cuenta creada e iniciada.");}
+ else setAuthStatus("Cuenta creada. Revisá tu correo y confirmá el registro; después iniciá sesión.");
+}
+async function signIn(){
+ if(!supabaseClient){setAuthStatus("La conexión de cuentas todavía no está disponible.");return;}
+ const email=$("email").value.trim(), password=$("password").value;
+ if(!email||!password){setAuthStatus("Ingresá tu correo y contraseña.");return;}
+ setAuthStatus("Iniciando sesión...");
+ try{
+  const {data,error}=await withTimeout(supabaseClient.auth.signInWithPassword({email,password}),15000,"El inicio de sesión tardó demasiado. Revisá tu conexión e intentá nuevamente.");
+  if(error)throw error;
+  showAccount(data.user);
+  setAuthStatus("Sesión iniciada correctamente. Cargando tus recuerdos...");
+  // La entrada a la cuenta no depende de que la consulta de recuerdos termine.
+  void loadMemories();
+ }catch(error){setAuthStatus("No se pudo iniciar sesión: "+(error.message||"Error de conexión."));}
+}
+async function signOut(){
+ if(!supabaseClient)return;
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){setAuthStatus("No se pudo cerrar sesión: "+error.message);return;}
+ memoryItems=[];
+ memoryInput.value="";
+ renderMemory();
+ showAccount(null);
+ setAuthStatus("Sesión cerrada.");
+}
+
+async function loadMemories(){
+ if(!currentUser||!supabaseClient){memoryItems=[];renderMemory();return;}
+ const requestedUserId=currentUser.id;
+ $("memoryStatus").textContent="CARGANDO TUS RECUERDOS...";
+ try{
+  const {data,error}=await withTimeout(supabaseClient.from("genesis_memories")
+   .select("id,content,created_at,updated_at")
+   .eq("user_id",requestedUserId)
+   .order("created_at",{ascending:false}),12000,"La carga de recuerdos tardó demasiado.");
+  if(error)throw error;
+  // No mezclar resultados si se cerró sesión o cambió la cuenta mientras cargaba.
+  if(!currentUser||currentUser.id!==requestedUserId)return;
+  memoryItems=data||[];
+  renderMemory();
+ }catch(error){
+  if(currentUser&&currentUser.id===requestedUserId){
+   $("memoryStatus").textContent="No se pudieron cargar los recuerdos: "+(error.message||"Error de conexión.");
+  }
+ }
+}
+function renderMemory(){
+ const list=$("memoryList");
+ list.innerHTML="";
+ if(!currentUser){
+  $("memoryStatus").textContent="INICIÁ SESIÓN PARA USAR LA MEMORIA EN LA NUBE";
+  return;
+ }
+ $("memoryStatus").textContent=memoryItems.length
+  ? "✓ "+memoryItems.length+" RECUERDO(S) GUARDADO(S) EN TU CUENTA"
+  : "TODAVÍA NO HAY RECUERDOS GUARDADOS EN TU CUENTA";
+ memoryItems.forEach(item=>{
+  const card=document.createElement("div");card.className="memory-card";
+  const p=document.createElement("p");p.textContent=item.content;
+  const small=document.createElement("small");
+  small.textContent="Guardado: "+new Date(item.created_at).toLocaleString();
+  const edit=document.createElement("button");edit.className="secondary small-btn";edit.textContent="EDITAR";
+  edit.addEventListener("click",()=>editMemory(item));
+  const del=document.createElement("button");del.className="danger small-btn";del.textContent="BORRAR";
+  del.addEventListener("click",()=>deleteMemory(item.id));
+  card.append(p,small,edit,del);list.appendChild(card);
+ });
+}
+async function saveMemory(){
+ if(!supabaseClient){$("memoryStatus").textContent="La conexión de memoria no está disponible.";return;}
+ if(!currentUser){$("memoryStatus").textContent="Primero iniciá sesión para guardar recuerdos.";return;}
+ const content=memoryInput.value.trim();
+ if(!content){$("memoryStatus").textContent="Escribí un recuerdo antes de guardarlo.";return;}
+ $("saveMemory").disabled=true;
+ con// ==========================================
+// HERRAMIENTAS DE DOCUMENTOS Y ENLACES
+// ==========================================
+function setDocumentStatus(message){ $("documentStatus").textContent = message; }
+async function readDocumentFile(){
+ const file=$("documentFile").files?.[0];
+ if(!file){setDocumentStatus("Primero seleccioná un archivo.");return;}
+ const button=$("readDocument");button.disabled=true;setDocumentStatus("Leyendo archivo...");
+ try{
+  const formData=new FormData();formData.append("file",file);
+  const response=await fetch(API_BASE+"/api/files/read",{method:"POST",body:formData});
+  const data=await readJSON(response);
+  $("documentContent").value=data.content||"";
+  setDocumentStatus("Archivo leído: "+data.name+(data.truncated?" · contenido limitado a 50.000 caracteres":"")+". Revisá el texto antes de editar.");
+ }catch(error){setDocumentStatus("No se pudo leer: "+error.message);}
+ finally{button.disabled=false;}
+}
+async function readDocumentLink(){
+ const url=$("documentUrl").value.trim();
+ if(!url){setDocumentStatus("Pegá un enlace público.");return;}
+ const button=$("readDocumentLink");button.disabled=true;setDocumentStatus("Consultando la página pública...");
+ try{
+  const response=await fetch(API_BASE+"/api/files/read-link",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({url})});
+  const data=await readJSON(response);$("documentContent").value=data.content||"";
+  setDocumentStatus("Página leída: "+(data.title||data.url)+". Revisá el contenido antes de editar.");
+ }catch(error){setDocumentStatus("No se pudo leer el enlace: "+error.message);}
+ finally{button.disabled=false;}
+}
+async function editDocument(){
+ const content=$("documentContent").value.trim(),instruction=$("documentInstruction").value.trim();
+ if(!content||!instruction){setDocumentStatus("Pegá o leé un documento y escribí qué querés modificar.");return;}
+ const button=$("editDocument");button.disabled=true;setDocumentStatus("La IA está trabajando sobre una copia del contenido...");
+ try{
+  const response=await fetch(API_BASE+"/api/files/edit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({content,instruction,provider:provider.value})});
+  const data=await readJSON(response);$("documentContent").value=data.content||"";
+  setDocumentStatus("Documento modificado con "+(data.providerName||data.provider)+". El original seleccionado no se sobrescribe.");
+ }catch(error){setDocumentStatus("No se pudo modificar: "+error.message);}
+ finally{button.disabled=false;}
+}
+function downloadDocument(){
+ const content=$("documentContent").value;
+ if(!content.trim()){setDocumentStatus("No hay contenido para descargar.");return;}
+ const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="GENESIS_IA_documento_editado.txt";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);setDocumentStatus("Se preparó una copia TXT para descargar.");
+}
+$("readDocument").addEventListener("click",()=>void readDocumentFile());
+$("readDocumentLink").addEventListener("click",()=>void readDocumentLink());
+$("editDocument").addEventListener("click",()=>void editDocument());
+$("downloadDocument").addEventListener("click",downloadDocument);
+
+async function initialize(){
+ loadHistory();
+ setupSpeech();
+ // El chat y los proveedores deben seguir funcionando aunque Supabase no responda.
+ void loadProviders();
+ void checkServer();
+ void checkMediaConfiguration();
+ if(!window.supabase||typeof window.supabase.createClient!=="function"){
+  setAuthStatus("No se pudo cargar la conexión de Supabase. El chat y el historial local siguen disponibles.");
+  return;
+ }
+ try{
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  // El callback debe ser síncrono: nunca esperar consultas de red dentro de onAuthStateChange.
+  supabaseClient.auth.onAuthStateChange((_event,session)=>{
+   const next=session?session.user:null;
+   const previousId=currentUser?currentUser.id:null;
+   const nextId=next?next.id:null;
+   if(nextId!==previousId){
+    showAccount(next);
+    if(next){setTimeout(()=>{void loadMemories();},0);}
+    else{memoryItems=[];memoryInput.value="";renderMemory();}
+   }
+  });
+  await refreshSession();
+  if(currentUser)void loadMemories();
+ }catch(e){
+  setAuthStatus("No se pudo conectar con la cuenta: "+(e.message||"Error de conexión."));
+ }
+}
+initialize();
+</script>
+</body>
+</html>
